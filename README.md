@@ -35,6 +35,12 @@ module "virtual_network" {
 }
 ```
 
+The future subnet module should receive the VNet name from this module output:
+
+```hcl
+virtual_network_name = module.virtual_network.virtual_network_name
+```
+
 ## Inputs
 
 | Name | Description | Type | Default | Required |
@@ -60,6 +66,7 @@ module "virtual_network" {
 | --- | --- |
 | `id` | Resource ID of the virtual network. |
 | `name` | Name of the virtual network. |
+| `virtual_network_name` | Name of the virtual network, intended for passing into subnet and association modules. |
 | `resource_group_name` | Name of the resource group containing the virtual network. |
 | `location` | Azure region of the virtual network. |
 | `address_space` | Address spaces assigned to the virtual network. |

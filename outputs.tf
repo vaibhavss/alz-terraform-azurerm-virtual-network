@@ -8,6 +8,11 @@ output "name" {
   value       = azurerm_virtual_network.this.name
 }
 
+output "virtual_network_name" {
+  description = "Name of the virtual network, intended for passing into subnet and association modules."
+  value       = azurerm_virtual_network.this.name
+}
+
 output "resource_group_name" {
   description = "Name of the resource group containing the virtual network."
   value       = azurerm_virtual_network.this.resource_group_name
